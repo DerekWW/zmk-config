@@ -1,0 +1,16 @@
+name: Draw keymaps
+on:
+  workflow_run:
+    workflows: ["Build ZMK firmware"]
+    types: [completed]
+    branches: [main]
+
+jobs:
+  draw:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@main
+    with:
+      keymap_patterns: "config/*.keymap"
+      output_folder: "keymap-drawer"
+      destination: "commit"
+      commit_message: "Update keymap diagrams"
