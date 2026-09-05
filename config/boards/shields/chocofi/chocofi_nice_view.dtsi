@@ -1,0 +1,39 @@
+/*
+ * Hardwired nice!view bus for the mirrored controller installation.
+ * Controller labels: SCLK = 029, SI = 031, SCS = 104.
+ * P0.20 is used by the key matrix; do not add nice_view_adapter.
+ */
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/pinctrl/nrf-pinctrl.h>
+
+&pinctrl {
+    chocofi_display_default: chocofi_display_default {
+        group1 {
+            psels = <NRF_PSEL(SPIM_SCK, 0, 29)>,
+                    <NRF_PSEL(SPIM_MOSI, 0, 31)>;
+        };
+    };
+
+    chocofi_display_sleep: chocofi_display_sleep {
+        group1 {
+            psels = <NRF_PSEL(SPIM_SCK, 0, 29)>,
+                    <NRF_PSEL(SPIM_MOSI, 0, 31)>;
+            low-power-enable;
+        };
+    };
+};
+
+/* SPI0 and I2C0 share a peripheral instance on the nRF52840. */
+&i2c0 {
+    status = "disabled";
+};
+
+/* The nice_view shield enables this bus and supplies the display node. */
+nice_view_spi: &spi0 {
+    compatible = "nordic,nrf-spim";
+    pinctrl-0 = <&chocofi_display_default>;
+    pinctrl-1 = <&chocofi_display_sleep>;
+    pinctrl-names = "default", "sleep";
+    cs-gpios = <&gpio1 4 GPIO_ACTIVE_HIGH>;
+};

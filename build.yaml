@@ -1,8 +1,10 @@
 ---
 include:
   - board: nice_nano_v2
-    shield: chocofi_left
+    shield: chocofi_left nice_view
+    artifact-name: chocofi_left-nice_nano_v2-zmk
   - board: nice_nano_v2
-    shield: chocofi_right
+    shield: chocofi_right nice_view
+    artifact-name: chocofi_right-nice_nano_v2-zmk
   - board: nice_nano_v2
     shield: settings_reset
